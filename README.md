@@ -5,11 +5,14 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Redmine](https://img.shields.io/badge/Redmine-5.x%20%7C%206.x%20%7C%207.x-blue.svg)](https://www.redmine.org)
 
-**Version:** 1.0.0 
-**Author:** Arean Narrayan ([@Arean82](https://github.com/Arean82)) 
-**Repository:** [https://github.com/Arean82/custom_tables](https://github.com/Arean82/custom_tables) 
-**Original Fork:** [frywer/custom_tables](https://github.com/frywer/custom_tables) 
- 
+**Version:** 1.0.0
+
+**Author:** Arean Narrayan ([@Arean82](https://github.com/Arean82))
+
+**Repository:** [https://github.com/Arean82/custom_tables](https://github.com/Arean82/custom_tables)
+
+**Original Fork:** [frywer/custom_tables](https://github.com/frywer/custom_tables)
+
 Custom Tables lets teams build relational tables inside Redmine using standard custom fields, embed them in issues and projects, and track customer follow-ups — all with role-based permissions, a REST API and export support.
 
 ---
