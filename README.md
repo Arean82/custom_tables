@@ -60,14 +60,14 @@ Permissions are global and are assigned to roles under **Administration → Role
 1. Clone the plugin into `plugins`:
 
    ```bash
-   cd /data/redmine/plugins
+   cd /path/to/redmine   # your Redmine home directory (or cd $REDMINE_HOME)
    git clone https://github.com/Arean82/custom_tables.git
    ```
 
 2. Install dependencies from the Redmine root:
 
    ```bash
-   cd /data/redmine
+   cd /path/to/redmine   # your Redmine home directory (or cd $REDMINE_HOME)
    bundle config set --local without 'development test'
    bundle install
    ```
