@@ -15,7 +15,6 @@ class CustomTableQuery < Query
   def initialize(attributes=nil, *args)
     super attributes
     self.filters ||= {}
-    add_filter('spent_on', '*') unless filters.present?
   end
 
   def available_columns

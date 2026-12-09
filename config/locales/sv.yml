@@ -29,16 +29,39 @@ sv:
   text_missing_permission_manage_custom_tables: Du har ej rättigheter att ändra anpassade tabeller!
   field_name: Namn
   field_created_on: Skapad
-  field_created_on: Skapad den
 
-  # NEW STRINGS:
   label_custom_tables_settings: "Inställningar för anpassade tabeller"
   label_enable_custom_permissions: "Aktivera anpassade gruppbehörigheter"
   label_allowed_groups: "Grupper med full åtkomst"
-  text_enable_custom_permissions_help: "När aktiverat kommer endast valda grupper att ha full behörighet (redigera, ta bort). När det är inaktiverat har endast administratörer och chefer full åtkomst."
-  text_allowed_groups_help: "Välj användargrupper som ska ha full behörighet (redigera, ta bort tabeller och poster). Alla andra användare kan bara visa och lägga till poster."
+  text_enable_custom_permissions_help: "När det är aktiverat får medlemmar i de valda grupperna också full åtkomst (redigera, ta bort). Roller med behörigheten Hantera anpassade tabeller har alltid full åtkomst."
+  text_allowed_groups_help: "Välj användargrupper som dessutom ska ha fulla behörigheter (redigera, ta bort tabeller och poster)."
 
-  # NEW STRINGS FOR SERIAL NUMBERS FEATURE:
-  label_enable_serial_numbers: "Aktivera serienummer i tabeller"
-  text_enable_serial_numbers_help: "När aktiverat visar tabellerna en kolumn med serienummer (Nr) som visar radnumret för varje post."
 
+  label_followups: "Uppföljningar"
+  label_followup: "Uppföljning"
+  label_followup_new: "Ny uppföljning"
+  label_followup_edit: "Redigera uppföljning"
+  field_call_customer: "Ring kund"
+  field_next_followup_date: "Nästa uppföljningsdatum"
+  field_followup_count: "Antal uppföljningar"
+  field_send_quote: "Skicka offert"
+  field_renewal_completed: "Förnyelse klar"
+  field_tagging_completed: "Taggning klar"
+  field_created_by: "Skapad av"
+  permission_manage_followups: "Hantera uppföljningar"
+  permission_view_followups: "Visa uppföljningar"
+  activerecord:
+    models:
+      followup: "Uppföljning"
+    attributes:
+      followup:
+        call_customer: "Ring kund"
+        next_followup_date: "Nästa uppföljningsdatum"
+        followup_count: "Antal uppföljningar"
+        send_quote: "Skicka offert"
+        renewal_completed: "Förnyelse klar"
+        tagging_completed: "Taggning klar"
+        description: "Beskrivning"
+        creator: "Skapad av"
+        created_at: "Skapad den"
+        updated_at: "Uppdaterad den"

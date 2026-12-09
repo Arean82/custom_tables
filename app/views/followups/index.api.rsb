@@ -1,0 +1,17 @@
+api.array :followups, api_meta(:total_count => @followup_count, :offset => @offset, :limit => @limit) do
+  @followups.each do |followup|
+    api.followup do
+      api.id followup.id
+      api.call_customer followup.call_customer
+      api.next_followup_date followup.next_followup_date
+      api.followup_count followup.followup_count
+      api.send_quote followup.send_quote
+      api.renewal_completed followup.renewal_completed
+      api.tagging_completed followup.tagging_completed
+      api.description followup.description
+      api.created_by(:id => followup.created_by_id, :name => followup.creator_name) unless followup.created_by_id.nil?
+      api.created_on followup.created_at
+      api.updated_on followup.updated_at
+    end
+  end
+end

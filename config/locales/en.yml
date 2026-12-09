@@ -27,22 +27,44 @@ en:
   field_external_name: External name
   field_export: Export
   text_missing_permission_manage_custom_tables: No permission to manage custom tables!
+  permission_manage_custom_tables: Manage custom tables
+  permission_view_custom_tables: View custom tables
   field_name: Name
   field_created_on: Created on
   
-  # NEW STRINGS:
   label_custom_tables_settings: "Custom Tables Settings"
   label_enable_custom_permissions: "Enable Custom Group Permissions"
   label_allowed_groups: "Groups with Full Access"
-  text_enable_custom_permissions_help: "When enabled, only selected groups will have full permissions (edit, delete). When disabled, only Administrators and Managers have full access."
-  text_allowed_groups_help: "Select user groups that should have full permissions (edit, delete tables and entities). All other users will only be able to view and add records."
-  text_allowed_groups_help: "Select user groups that should have full permissions (edit, delete tables and entities). All other users will only be able to view and add records."
+  text_enable_custom_permissions_help: "When enabled, members of the selected groups are also granted full access (edit, delete). Roles that hold the Manage custom tables permission always have full access."
+  text_allowed_groups_help: "Select user groups that should additionally have full permissions (edit, delete tables and entities)."
 
-  # NEW STRINGS FOR SERIAL NUMBERS FEATURE:
-  label_enable_serial_numbers: "Enable Serial Numbers in Tables"
-  text_enable_serial_numbers_help: "When enabled, tables will display a serial number (S.No) column showing the row number for each record"
 
-  #Download all tables as CSV
-  label_export_all_tables: "Export All Custom Tables"
-  title_export_all_tables: "Export all custom tables data from this project to CSV"
 
+  label_followups: "Follow-ups"
+  label_followup: "Follow-up"
+  label_followup_new: "New follow-up"
+  label_followup_edit: "Edit follow-up"
+  field_call_customer: "Call customer"
+  field_next_followup_date: "Next follow-up date"
+  field_followup_count: "Follow-up count"
+  field_send_quote: "Send quote"
+  field_renewal_completed: "Renewal completed"
+  field_tagging_completed: "Tagging completed"
+  field_created_by: "Created by"
+  permission_manage_followups: "Manage follow-ups"
+  permission_view_followups: "View follow-ups"
+  activerecord:
+    models:
+      followup: "Follow-up"
+    attributes:
+      followup:
+        call_customer: "Call customer"
+        next_followup_date: "Next follow-up date"
+        followup_count: "Follow-up count"
+        send_quote: "Send quote"
+        renewal_completed: "Renewal completed"
+        tagging_completed: "Tagging completed"
+        description: "Description"
+        creator: "Created by"
+        created_at: "Created on"
+        updated_at: "Updated on"

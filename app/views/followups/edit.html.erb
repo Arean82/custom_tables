@@ -1,0 +1,7 @@
+<%= title [l(:label_followups), followups_path], @followup.call_customer %>
+
+<%= labelled_form_for :followup, @followup, url: followup_path(@followup), html: {method: :put, id: 'followup-form'} do |f| %>
+  <%= render partial: 'form', locals: {f: f} %>
+  <%= submit_tag l(:button_save) %>
+  <%= link_to l(:button_cancel), followups_path %>
+<% end %>

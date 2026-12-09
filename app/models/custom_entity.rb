@@ -39,8 +39,11 @@ class CustomEntity < CustomTables::ActiveRecordClass.base
   end
 
   def editable?(user = User.current)
-    return true if user.admin? || custom_table.is_for_all
-    user.allowed_to?(:edit_issues, issue.try(:project))
+    return true if user.admin?
+    return true if custom_table.is_for_all
+    return true if user.allowed_to?(:manage_custom_tables, nil, global: true)
+
+    issue.present? && user.allowed_to?(:edit_issues, issue.project)
   end
 
   def visible?(user = User.current)
@@ -49,10 +52,11 @@ class CustomEntity < CustomTables::ActiveRecordClass.base
   end
 
   def deletable?(user = nil)
-    editable?
+    editable?(user || User.current)
   end
 
   def leaf?; false; end
+  def assigned_to; nil; end
   def is_descendant_of?(p); false; end
 
   def each_notification(users, &block); end

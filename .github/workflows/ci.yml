@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    name: Static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Validate Ruby, ERB and YAML
+        run: ruby bin/ci_checks.rb
+
+  test:
+    name: Redmine ${{ matrix.redmine }} / Ruby ${{ matrix.ruby }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - redmine: 5.1-stable
+            ruby: '3.2'
+          - redmine: 6.0-stable
+            ruby: '3.2'
+          - redmine: 7.0-stable
+            ruby: '3.3'
+    env:
+      RAILS_ENV: test
+    steps:
+      - name: Checkout Redmine
+        uses: actions/checkout@v4
+        with:
+          repository: redmine/redmine
+          ref: ${{ matrix.redmine }}
+          path: redmine
+
+      - name: Checkout plugin
+        uses: actions/checkout@v4
+        with:
+          path: redmine/plugins/custom_tables
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+
+      - name: Configure database
+        working-directory: redmine
+        run: |
+          cat > config/database.yml <<'YAML'
+          test:
+            adapter: sqlite3
+            database: db/redmine_test.sqlite3
+            timeout: 5000
+          YAML
+
+      - name: Install dependencies
+        working-directory: redmine
+        run: |
+          bundle config set --local without 'development'
+          bundle install --jobs 4
+
+      - name: Prepare database
+        working-directory: redmine
+        run: |
+          bundle exec rake db:migrate
+          bundle exec rake redmine:plugins:migrate NAME=custom_tables
+
+      - name: Minitest
+        working-directory: redmine
+        run: bundle exec rails test plugins/custom_tables/test
+
+      - name: RSpec
+        working-directory: redmine
+        run: bundle exec rspec -I plugins/custom_tables/spec plugins/custom_tables/spec

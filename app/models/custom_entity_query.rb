@@ -1,6 +1,6 @@
 class CustomEntityQuery < Query
   self.queried_class = CustomEntity
-  self.view_permission = :show_tables
+  self.view_permission = :view_custom_tables
 
   attr_accessor :custom_table_id
 
@@ -13,14 +13,14 @@ class CustomEntityQuery < Query
         QueryColumn.new(:issue, :sortable => "#{Issue.table_name}.id"),
     ]
 
-    @available_columns += CustomTable.find(custom_table_id).custom_fields.
-      map {|cf| QueryCustomFieldColumn.new(cf) }
+    table = CustomTable.find_by(id: custom_table_id)
+    @available_columns += table.custom_fields.sorted.map {|cf| QueryCustomFieldColumn.new(cf)} if table
+    @available_columns
   end
 
   def initialize(attributes=nil, *args)
     super attributes
     self.filters ||= {}
-    add_filter('spent_on', '*') unless filters.present?
   end
 
   def initialize_available_filters

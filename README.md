@@ -1,106 +1,157 @@
-# Redmine Custom Tables v2
+# Redmine Custom Tables
 
-[![Redmine 7.0 Ready](https://img.shields.io/badge/Redmine-5.x%20%7C%206.x%20%7C%207.x-blue.svg)](https://www.redmine.org)
-[![Ruby 3.x](https://img.shields.io/badge/Ruby-3.x%20%7C%204.x-red.svg)](https://www.ruby-lang.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://github.com/Arean82/custom_tables/actions/workflows/ci.yml/badge.svg)](https://github.com/Arean82/custom_tables/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Arean82/custom_tables/actions/workflows/codeql.yml/badge.svg)](https://github.com/Arean82/custom_tables/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Redmine](https://img.shields.io/badge/Redmine-5.x%20%7C%206.x%20%7C%207.x-blue.svg)](https://www.redmine.org)
 
-**Author:** Arean Narrayan ([@Arean82](https://github.com/Arean82))  
-**Repository:** [https://github.com/Arean82/custom_tables](https://github.com/Arean82/custom_tables)  
+**Version:** 1.0.0
+**Author:** Arean Narrayan ([@Arean82](https://github.com/Arean82))
+**Repository:** [https://github.com/Arean82/custom_tables](https://github.com/Arean82/custom_tables)
 **Original Fork:** [frywer/custom_tables](https://github.com/frywer/custom_tables)
 
-Custom Tables v2 is a comprehensive plugin for Redmine that empowers administrators and teams to construct flexible, relational database tables directly inside Redmine using standard custom fields. Seamlessly integrate structured tracking tables into issues, projects, and administrative workflows with enterprise-grade permission management.
+Custom Tables lets teams build relational tables inside Redmine using standard custom fields, embed them in issues and projects, and track customer follow-ups — all with role-based permissions, a REST API and export support.
 
 ---
 
 ![Custom Tables Preview](Images/custom_tables_v2.png)
 
----
+## Features
 
-## 🚀 Key Features in Version 2.0.0
+### Custom tables and entities
 
-* **Full Redmine 7.x & Rails 7 Compatibility:** Completely refactored and certified for Rails 7 and Zeitwerk autoloading with clean `to_prepare` architecture.
-* **Granular Group & Role Permission System:** Control which user groups and roles can view, create, edit, bulk-update, or delete table records.
-* **Multi-Layer Security:** Action-level controller guards paired with view-level conditional UI rendering so destructive controls are cleanly hidden from unauthorized users.
-* **Interactive Table Constructor:** Build columns utilizing Redmine's full suite of custom field formats (String, Text, Float, Integer, Date, List, User, Belong-to relations, etc.).
-* **Issue & Project Embedding:** Automatically link and display relevant custom tables inside issue detail views.
-* **Exporting & Reporting:** Native export capabilities to CSV and PDF.
-* **REST API:** Fully operational JSON/XML API for external services, automation scripts, and integrations.
+* Create tables from the administration area and define columns with the standard Redmine field formats: String, Text, Integer, Float, Date, List, User and `Belongs to` relations between tables.
+* Attach tables to projects and trackers; tables are shown inside issue details for matching trackers.
+* Track authors and last editors on every record and keep a journal of changes.
+* Bulk edit, context menu actions, CSV and PDF export.
 
----
+### Customer follow-ups
 
-## ⚙️ Configuration & Screenshots
+* Dedicated follow-up register with call customer, next follow-up date, follow-up count, quote/renewal/tagging states and a description.
+* Full CRUD UI, CSV export, REST API and dedicated permissions.
 
-Configure group-based access control directly from the settings interface:
+### Permissions
 
-![Custom Tables Configuration](Images/custom_table_configure.png)
+| Permission | Grants |
+| --- | --- |
+| `manage_custom_tables` | Create, edit and delete tables, columns and entities |
+| `view_custom_tables` | View tables, entities and context exports |
+| `manage_followups` | Create, edit and delete follow-ups |
+| `view_followups` | View follow-ups and export CSV |
 
-Fine-tune role and group permissions per table:
+Permissions are global and are assigned to roles under **Administration → Roles and permissions**. Optionally, selected groups can be granted full access to custom tables from the plugin settings.
 
-![Custom Tables Permissions](Images/custom_table_permission.png)
+## Compatibility
 
----
+| Component | Supported |
+| --- | --- |
+| Redmine | 5.1.x, 6.0.x, 7.0.x |
+| Ruby | 3.2 and later, including 4.x |
+| Rails | 6.1, 7.0, 7.1+ |
+| Database | PostgreSQL, MySQL/MariaDB, SQLite |
 
-## 📋 Compatibility
+## Installation
 
-* **Redmine:** 5.0.x, 5.1.x, 6.0.x, and **Redmine 7.0.x**
-* **Ruby:** 3.0, 3.1, 3.2, 3.3, 4.0
-* **Rails:** 6.1, 7.0, 7.1+ (Zeitwerk mode)
-* Tested in production environments on Redmine 7.0.3
+> Run `bundle` and `rake` commands from the **Redmine root directory**, never from inside the plugin directory.
 
----
+1. Clone the plugin into `plugins`:
 
-## 🛠️ Installation Instructions
+   ```bash
+   cd /data/redmine/plugins
+   git clone https://github.com/Arean82/custom_tables.git
+   ```
 
-> **Note:** Always run `bundle` and `rake` commands from the **Redmine root directory**, never from inside the plugin directory.
+2. Install dependencies from the Redmine root:
 
-### 1. Clone the repository
-Navigate to your Redmine `plugins` folder and clone the repository:
+   ```bash
+   cd /data/redmine
+   bundle config set --local without 'development test'
+   bundle install
+   ```
+
+3. Run the plugin migrations:
+
+   ```bash
+   bundle exec rake redmine:plugins:migrate RAILS_ENV=production
+   ```
+
+4. Restart Redmine.
+
+## Usage
+
+1. **Create a table:** Administration → Custom tables → New table.
+2. **Define columns:** open the table and add columns. Use the `Belongs to` format with a parent table to relate records.
+3. **Scope the table:** select the projects and trackers where it should appear.
+4. **Grant permissions:** assign the plugin permissions to the relevant roles.
+5. **Follow-ups:** Administration → Follow-ups (requires `view_followups` / `manage_followups`).
+
+## REST API
+
+All endpoints support JSON (`.json` or `Accept: application/json`) and XML (`.xml` or `Accept: application/xml`). Redmine API authentication and `rest_api_enabled` must be enabled.
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/custom_tables` | List tables |
+| GET | `/custom_tables/:id` | Show a table and its entities |
+| POST | `/custom_tables` | Create a table |
+| PUT | `/custom_tables/:id` | Update a table |
+| DELETE | `/custom_tables/:id` | Delete a table |
+| GET | `/custom_tables/:custom_table_id/custom_entities` | List entities of a table |
+| GET | `/custom_entities/:id` | Show an entity |
+| POST | `/custom_entities` | Create an entity |
+| PUT | `/custom_entities/:id` | Update an entity |
+| DELETE | `/custom_entities/:id` | Delete an entity |
+| GET | `/followups` | List follow-ups |
+| GET | `/followups/:id` | Show a follow-up |
+| POST | `/followups` | Create a follow-up |
+| PUT | `/followups/:id` | Update a follow-up |
+| DELETE | `/followups/:id` | Delete a follow-up |
+
+Entity custom field values are exposed using their configured `External name`. Follow-ups additionally support CSV export via `/followups.csv`.
+
+Example:
 
 ```bash
-cd /data/redmine/plugins
-git clone https://github.com/Arean82/custom_tables.git
+curl -H "X-Redmine-API-Key: $REDMINE_API_KEY" \
+     -H "Content-Type: application/json" \
+     https://redmine.example.com/followups.json
 ```
 
-### 2. Configure Bundler & Dependencies
-From your Redmine root directory:
+## Testing
+
+The plugin ships with Minitest functional/unit tests and RSpec specs.
 
 ```bash
-cd /data/redmine
-bundle config set --local without 'development test'
-bundle install
+# from the Redmine root
+bundle exec rake db:migrate RAILS_ENV=test
+bundle exec rake redmine:plugins:migrate NAME=custom_tables RAILS_ENV=test
+bundle exec rails test plugins/custom_tables/test
+bundle exec rspec -I plugins/custom_tables/spec plugins/custom_tables/spec
 ```
 
-### 3. Run Database Migrations
-Run the plugin database migrations from the Redmine root directory:
+Static checks (Ruby, ERB and YAML syntax):
 
 ```bash
-bundle exec rake redmine:plugins:migrate RAILS_ENV=production
+ruby bin/ci_checks.rb
 ```
 
-### 4. Restart Redmine
-Restart your Redmine application server (e.g., Puma, Passenger, or systemd):
+## CI/CD
 
-```bash
-sudo systemctl restart redmine
-```
+| Workflow | Purpose |
+| --- | --- |
+| `ci.yml` | Static checks plus Minitest and RSpec against Redmine 5.1, 6.0 and 7.0 |
+| `codeql.yml` | CodeQL security analysis for Ruby |
+| `release.yml` | Publishes a GitHub release when a `v*` tag is pushed |
+| `dependabot.yml` | Weekly Bundler and GitHub Actions dependency updates |
 
----
+## Versioning
 
-## 📖 Quick Start & Usage
+The project follows semantic versioning. Release history is documented in [CHANGELOG.md](CHANGELOG.md); the current release notes are in [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
-1. **Create a Custom Table:**
-   * Go to **Administration** → **Custom tables**.
-   * Click **New table**, enter a title, and select which projects and trackers should include this table.
-2. **Define Columns:**
-   * Click into your new table and add the desired custom fields (text, date, number, users, dropdowns, etc.).
-3. **Configure Permissions:**
-   * Go to **Administration** → **Plugins** → **Custom Tables plugin v2** → **Configure**.
-   * Toggle **"Enable Custom Group Permissions"** to specify which groups are allowed to edit or delete records.
-4. **Assign Roles:**
-   * Go to **Administration** → **Roles and permissions** to grant the `Manage custom tables` and `View custom tables` permissions to your roles.
+## Security
 
----
+Please report vulnerabilities according to [SECURITY.md](SECURITY.md). Do not open public issues for security problems.
 
-## 📄 License
+## License
 
-This plugin is licensed under the [MIT License](LICENSE).
+This plugin is licensed under the MIT License. See [LICENSE](LICENSE).

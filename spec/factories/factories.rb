@@ -6,7 +6,7 @@ FactoryBot.define do
 
   factory :project do
     sequence(:name) { |n| "Project-##{n}" }
-    sequence(:identifier) { |n| "project#{n}" }
+    sequence(:identifier) { |n| "project#{n}#{SecureRandom.hex(4)}" }
 
     after :create do |project, evaluator|
       project.enabled_module_names = Redmine::Plugin.all.map(&:id)

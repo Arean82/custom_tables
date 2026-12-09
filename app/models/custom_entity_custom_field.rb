@@ -8,14 +8,16 @@ class CustomEntityCustomField < CustomField
   validate :validate_custom_field
   validates :custom_table_id, presence: true
 
-  has_many :custom_entities, through: :custom_table, source: :custom_entity
+  has_many :custom_entities, through: :custom_table
 
   belongs_to :custom_table
   belongs_to :parent_table, class_name: 'CustomTable'
 
   before_create :ensure_position
 
-  safe_attributes 'external_name', 'custom_table_id'
+  safe_attributes 'external_name', 'custom_table_id', 'parent_table_id'
+
+  validates :parent_table, presence: true, if: :belongs_to_format?
 
   def belongs_to_format?
     field_format == 'belongs_to'

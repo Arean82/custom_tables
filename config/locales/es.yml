@@ -32,14 +32,38 @@ es:
   field_name: Nombre
   field_created_on: Creado el
 
-  # NEW STRINGS:
   label_custom_tables_settings: "Configuración de tablas personalizadas"
   label_enable_custom_permissions: "Habilitar permisos personalizados de grupo"
   label_allowed_groups: "Grupos con acceso completo"
-  text_enable_custom_permissions_help: "Cuando está habilitado, solo los grupos seleccionados tendrán permisos completos (editar, eliminar). Cuando está deshabilitado, solo los administradores y gerentes tendrán acceso completo."
-  text_allowed_groups_help: "Seleccione los grupos de usuarios que deben tener acceso completo (editar, eliminar tablas y registros). Todos los demás usuarios solo podrán ver y añadir registros."
+  text_enable_custom_permissions_help: "Cuando está habilitado, los miembros de los grupos seleccionados también obtienen acceso completo (editar, eliminar). Los roles con el permiso Gestionar tablas personalizadas siempre tienen acceso completo."
+  text_allowed_groups_help: "Seleccione los grupos de usuarios que deben tener además permisos completos (editar, eliminar tablas y registros)."
 
-  # NEW STRINGS FOR SERIAL NUMBERS FEATURE:
-  label_enable_serial_numbers: "Habilitar números de serie en las tablas"
-  text_enable_serial_numbers_help: "Cuando está habilitado, las tablas mostrarán una columna de número de serie (Nº) que muestra el número de fila de cada registro."
 
+  label_followups: "Seguimientos"
+  label_followup: "Seguimiento"
+  label_followup_new: "Nuevo seguimiento"
+  label_followup_edit: "Editar seguimiento"
+  field_call_customer: "Llamar al cliente"
+  field_next_followup_date: "Fecha del próximo seguimiento"
+  field_followup_count: "Número de seguimientos"
+  field_send_quote: "Enviar presupuesto"
+  field_renewal_completed: "Renovación completada"
+  field_tagging_completed: "Etiquetado completado"
+  field_created_by: "Creado por"
+  permission_manage_followups: "Gestionar seguimientos"
+  permission_view_followups: "Ver seguimientos"
+  activerecord:
+    models:
+      followup: "Seguimiento"
+    attributes:
+      followup:
+        call_customer: "Llamar al cliente"
+        next_followup_date: "Fecha del próximo seguimiento"
+        followup_count: "Número de seguimientos"
+        send_quote: "Enviar presupuesto"
+        renewal_completed: "Renovación completada"
+        tagging_completed: "Etiquetado completado"
+        description: "Descripción"
+        creator: "Creado por"
+        created_at: "Creado el"
+        updated_at: "Actualizado el"

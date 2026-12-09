@@ -9,6 +9,8 @@ end
 
 resources :table_fields
 
+resources :followups
+
 resources :custom_entities, defaults: { format: :html } do
   collection do
     get :bulk_edit

@@ -1,1 +1,12 @@
-render_api_custom_entity @custom_entity, api
+api.custom_entity do
+  api.id @custom_entity.id
+  api.custom_table_id @custom_entity.custom_table_id
+  api.issue_id @custom_entity.issue_id
+  api.author(:id => @custom_entity.author_id, :name => @custom_entity.author.name) unless @custom_entity.author.nil?
+  api.updated_by(:id => @custom_entity.updated_by_id, :name => @custom_entity.updated_by.name) unless @custom_entity.updated_by.nil?
+
+  render_api_custom_entity @custom_entity, api
+
+  api.created_on @custom_entity.created_on
+  api.updated_on @custom_entity.updated_on
+end

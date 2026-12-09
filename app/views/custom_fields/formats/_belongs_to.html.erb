@@ -1,1 +1,1 @@
-<p><%= f.select 'parent_table_id', CustomTable.where(project_id: @project.id).pluck(:name, :id) %></p>
+<p><%= f.select 'parent_table_id', CustomTable.where.not(id: f.object.custom_table_id).sorted.pluck(:name, :id), include_blank: true %></p>

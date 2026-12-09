@@ -39,7 +39,7 @@ class CustomTablesController < ApplicationController
       @limit = per_page_option
     end
 
-    scope = CustomTable
+    scope = CustomTable.visible
     scope = scope.like(params[:name_like]) if params[:name_like].present?
     @custom_tables = scope.order(@query.sort_clause)
     @custom_tables_count = scope.count
@@ -68,7 +68,9 @@ class CustomTablesController < ApplicationController
       format.html {}
       format.api {}
       format.pdf {
-        send_file_headers! type: 'application/pdf', filename: "#{@custom_table.name}.pdf"
+        send_data custom_tables_to_pdf(@custom_entities, @project, @query),
+                  type: 'application/pdf',
+                  filename: "#{@custom_table.name}.pdf"
       }
       format.csv {
         send_data(query_to_csv(@custom_entities , @query, params[:csv]), :type => 'text/csv; header=present', filename: "#{@custom_table.name}.csv")
@@ -121,7 +123,7 @@ class CustomTablesController < ApplicationController
       respond_to do |format|
         format.html { redirect_back_or_default edit_custom_table_path(@custom_table) }
         format.js
-        format.api  { render action: 'show', status: :updated, location: custom_table_url(@custom_table) }
+        format.api  { render action: 'show', status: :ok, location: custom_table_url(@custom_table) }
       end
     else
       respond_to do |format|
@@ -160,33 +162,6 @@ class CustomTablesController < ApplicationController
 
   private
 
-  def check_manage_permission
-    unless custom_tables_user_has_full_access?
-      Rails.logger.warn "🚫 MANAGE PERMISSION REQUIRED: #{User.current.login} attempted #{action_name}"
-      render_403
-      return false
-    end
-  end
-
-  def custom_tables_user_has_full_access?(user = User.current)
-    settings = Setting.plugin_custom_tables || {}
-    
-    # If custom permissions are disabled, use your existing role-based logic
-    unless settings['enable_custom_permissions']
-      allowed_roles = ['Administrator', 'Manager']
-      user_roles = user.roles.map(&:name)
-      return user.admin? || user_roles.any? { |r| allowed_roles.include?(r) }
-    end
-    
-    # Custom permission logic
-    return true if user.admin?
-    
-    allowed_group_ids = settings['allowed_groups'] || []
-    return false if allowed_group_ids.empty?
-    
-    user.groups.any? { |group| allowed_group_ids.include?(group.id.to_s) }
-  end
-
   def setting_tabs
     @setting_tabs = [
       {name: 'general', partial: 'custom_tables/edit', label: :label_general},
@@ -198,7 +173,7 @@ class CustomTablesController < ApplicationController
   private
 
   def find_custom_table
-    @custom_table = CustomTable.find(params[:id])
+    @custom_table = CustomTable.visible.find(params[:id])
   rescue ActiveRecord::RecordNotFound
     render_404
   end

@@ -30,14 +30,38 @@ cs:
   field_name: Název
   field_created_on: Vytvořeno
 
-  # NEW STRINGS:
   label_custom_tables_settings: "Nastavení vlastních tabulek"
   label_enable_custom_permissions: "Povolit vlastní oprávnění skupin"
   label_allowed_groups: "Skupiny s plným přístupem"
-  text_enable_custom_permissions_help: "Když je povoleno, pouze vybrané skupiny budou mít plná oprávnění (úpravy, mazání). Když je zakázáno, plný přístup mají pouze administrátoři a manažeři."
-  text_allowed_groups_help: "Vyberte uživatelské skupiny, které by měly mít plný přístup (úpravy, mazání tabulek a záznamů). Ostatní uživatelé budou moci pouze zobrazovat a přidávat záznamy."
+  text_enable_custom_permissions_help: "Když je povoleno, členové vybraných skupin také získají plná oprávnění (úpravy, mazání). Role s oprávněním Spravovat vlastní tabulky mají plná oprávnění vždy."
+  text_allowed_groups_help: "Vyberte uživatelské skupiny, které mají mít navíc plná oprávnění (úpravy, mazání tabulek a záznamů)."
 
-  # NEW STRINGS FOR SERIAL NUMBERS FEATURE:
-  label_enable_serial_numbers: "Povolit sériová čísla v tabulkách"
-  text_enable_serial_numbers_help: "Když je povoleno, tabulky zobrazí sloupec sériového čísla (S. č.) s pořadovým číslem každého záznamu."
 
+  label_followups: "Následné kontakty"
+  label_followup: "Následný kontakt"
+  label_followup_new: "Nový následný kontakt"
+  label_followup_edit: "Upravit následný kontakt"
+  field_call_customer: "Zavolat zákazníka"
+  field_next_followup_date: "Datum dalšího kontaktu"
+  field_followup_count: "Počet kontaktů"
+  field_send_quote: "Odeslat nabídku"
+  field_renewal_completed: "Obnova dokončena"
+  field_tagging_completed: "Označování dokončeno"
+  field_created_by: "Vytvořil"
+  permission_manage_followups: "Spravovat následné kontakty"
+  permission_view_followups: "Zobrazit následné kontakty"
+  activerecord:
+    models:
+      followup: "Následný kontakt"
+    attributes:
+      followup:
+        call_customer: "Zavolat zákazníka"
+        next_followup_date: "Datum dalšího kontaktu"
+        followup_count: "Počet kontaktů"
+        send_quote: "Odeslat nabídku"
+        renewal_completed: "Obnova dokončena"
+        tagging_completed: "Označování dokončeno"
+        description: "Popis"
+        creator: "Vytvořil"
+        created_at: "Vytvořeno"
+        updated_at: "Aktualizováno"

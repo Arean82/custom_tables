@@ -1,23 +1,23 @@
-# lib/custom_tables/permission_module.rb
 module CustomTables
   module PermissionModule
+    # A user has full access when they hold the manage_custom_tables permission,
+    # or when custom group permissions are enabled and they belong to one of the
+    # allowed groups.
     def custom_tables_user_has_full_access?(user = User.current)
-      settings = Setting.plugin_custom_tables || {}
-      
-      # If custom permissions are disabled, use your existing role-based logic
-      unless settings['enable_custom_permissions']
-        allowed_roles = ['Administrator', 'Manager']
-        user_roles = user.roles.map(&:name)
-        return user.admin? || user_roles.any? { |r| allowed_roles.include?(r) }
-      end
-      
-      # Custom permission logic
       return true if user.admin?
-      
-      allowed_group_ids = settings['allowed_groups'] || []
+      return true if user.allowed_to?(:manage_custom_tables, nil, global: true)
+
+      settings = Setting.plugin_custom_tables || {}
+      return false unless settings['enable_custom_permissions']
+
+      allowed_group_ids = Array(settings['allowed_groups']).map(&:to_s)
       return false if allowed_group_ids.empty?
-      
+
       user.groups.any? { |group| allowed_group_ids.include?(group.id.to_s) }
+    end
+
+    def check_manage_permission
+      render_403 unless custom_tables_user_has_full_access?
     end
   end
 end

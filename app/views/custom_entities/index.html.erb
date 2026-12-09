@@ -1,1 +1,17 @@
-<h2>CustomEntitiesController#index</h2>
+<div class="contextual">
+  <% if User.current.allowed_to?(:manage_custom_tables, nil, global: true) %>
+    <%= link_to sprite_icon('add', l(:label_new)), new_custom_entity_path(custom_table_id: @custom_table), remote: true, class: 'icon icon-add' %>
+  <% end %>
+</div>
+
+<%= title [l(:label_custom_tables), custom_tables_path], @custom_table.name %>
+
+<% if @custom_table.custom_fields.present? %>
+  <%= render partial: 'custom_tables/query_form', locals: { query: @query, entities: @custom_entities, back_url: custom_entities_path(custom_table_id: @custom_table) } %>
+<% else %>
+  <div class="warning">
+    <p>
+      <strong><%= l(:help_please_configure_table_first, settings: link_to(l(:label_new_column), new_table_field_path(custom_table_id: @custom_table.id), remote: true, class: 'icon icon-custom-fields')).html_safe %></strong>
+    </p>
+  </div>
+<% end %>

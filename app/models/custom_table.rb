@@ -44,7 +44,7 @@ class CustomTable < CustomTables::ActiveRecordClass.base
   acts_as_customizable
 
   def css_classes
-    s = 'project'
+    s = +'project'
     s << ' root' if root?
     s << ' child' if child?
     s << (leaf? ? ' leaf' : ' parent')

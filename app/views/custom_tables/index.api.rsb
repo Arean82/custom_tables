@@ -1,0 +1,15 @@
+api.array :custom_tables, api_meta(:total_count => @custom_tables_count, :offset => @offset, :limit => @limit) do
+  @custom_tables.each do |custom_table|
+    api.custom_table do
+      api.id custom_table.id
+      api.name custom_table.name
+      api.description custom_table.description
+      api.is_for_all custom_table.is_for_all?
+      api.visible custom_table.visible?
+      api.author(:id => custom_table.author_id, :name => custom_table.author.name) unless custom_table.author.nil?
+      api.main_custom_field_id custom_table.main_custom_field.try(:id)
+      api.created_on custom_table.created_at
+      api.updated_on custom_table.updated_at
+    end
+  end
+end

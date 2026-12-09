@@ -1,6 +1,6 @@
-Gemfile.lock
 .bundle/
-*.old
-*.swp
-*~
-.DS_Store
+coverage/
+db/*.sqlite3
+log/
+tmp/
+*.gem

@@ -1,0 +1,60 @@
+<div class="contextual">
+  <% if User.current.allowed_to?(:manage_followups, nil, global: true) %>
+    <%= link_to l(:label_followup_new), new_followup_path, class: 'icon icon-add' %>
+  <% end %>
+  <%= link_to l(:button_export), followups_path(format: :csv, call_customer: params[:call_customer]), class: 'icon icon-export' %>
+</div>
+
+<%= title l(:label_followups) %>
+
+<%= form_tag followups_path, method: :get do %>
+  <fieldset>
+    <legend><%= l(:label_filter_plural) %></legend>
+    <label for="call_customer"><%= l(:field_call_customer) %>:</label>
+    <%= text_field_tag 'call_customer', params[:call_customer], size: 30 %>
+    <%= submit_tag l(:button_apply), class: 'small' %>
+    <%= link_to l(:button_clear), followups_path, class: 'icon icon-reload' %>
+  </fieldset>
+<% end %>
+
+<div class="autoscroll">
+  <table class="list">
+    <thead>
+    <tr>
+      <th><%= l(:field_call_customer) %></th>
+      <th><%= l(:field_next_followup_date) %></th>
+      <th><%= l(:field_followup_count) %></th>
+      <th><%= l(:field_send_quote) %></th>
+      <th><%= l(:field_renewal_completed) %></th>
+      <th><%= l(:field_tagging_completed) %></th>
+      <th><%= l(:field_created_by) %></th>
+      <th><%= l(:field_created_on) %></th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <% if @followups.present? %>
+      <% @followups.each do |followup| %>
+        <tr class="<%= cycle('odd', 'even') %>">
+          <td><%= link_to followup.call_customer, followup_path(followup) %></td>
+          <td><%= format_date(followup.next_followup_date) %></td>
+          <td><%= followup.followup_count %></td>
+          <td><%= checked_image followup.send_quote? %></td>
+          <td><%= checked_image followup.renewal_completed? %></td>
+          <td><%= checked_image followup.tagging_completed? %></td>
+          <td><%= followup.creator_name %></td>
+          <td><%= format_time(followup.created_at) %></td>
+          <td class="buttons">
+            <%= link_to l(:button_edit), edit_followup_path(followup) if User.current.allowed_to?(:manage_followups, nil, global: true) %>
+            <%= link_to l(:button_delete), followup_path(followup), method: :delete, data: {confirm: l(:text_are_you_sure)}, class: 'icon icon-del' if User.current.allowed_to?(:manage_followups, nil, global: true) %>
+          </td>
+        </tr>
+      <% end %>
+    <% else %>
+      <tr><td colspan="9"><%= l(:label_no_data) %></td></tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>
+
+<span class="pagination"><%= pagination_links_full @pages, @followup_count %></span>

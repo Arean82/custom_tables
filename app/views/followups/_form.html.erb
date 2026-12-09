@@ -1,0 +1,11 @@
+<%= error_messages_for @followup %>
+
+<div class="box tabular">
+  <p><%= f.text_field :call_customer, size: 50, required: true %></p>
+  <p><%= f.date_field :next_followup_date %></p>
+  <p><%= f.number_field :followup_count, min: 0 %></p>
+  <p><%= f.check_box :send_quote %></p>
+  <p><%= f.check_box :renewal_completed %></p>
+  <p><%= f.check_box :tagging_completed %></p>
+  <p><%= f.text_area :description, rows: 6 %></p>
+</div>

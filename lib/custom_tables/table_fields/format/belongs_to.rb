@@ -3,15 +3,19 @@ module CustomTables
     module Format
 
       class BelongsTo < Redmine::FieldFormat::List
-        #add 'belongs_to'
+        add 'belongs_to'
         self.form_partial = 'custom_fields/formats/belongs_to'
 
         def possible_values_options(custom_field, object=nil)
-          if custom_field.belongs_to_format?
-            custom_field.parent_table.main_custom_field.custom_values.pluck(:value, :customized_id)
-          else
-            super
-          end
+          return [] unless custom_field.belongs_to_format?
+
+          parent_table = custom_field.parent_table
+          return [] if parent_table.nil?
+
+          main_custom_field = parent_table.main_custom_field
+          return [] if main_custom_field.nil?
+
+          main_custom_field.custom_values.pluck(:value, :customized_id)
         end
 
         def select_edit_tag(view, tag_id, tag_name, custom_value, options={})
@@ -25,7 +29,8 @@ module CustomTables
               blank_option = view.content_tag('option', '&nbsp;'.html_safe, :value => '')
             end
           end
-          options_tags = blank_option + view.options_for_select(possible_custom_value_options(custom_value), custom_value.custom_entity_id)
+          selected = custom_value.custom_entity_id || custom_value.customized_id
+          options_tags = blank_option + view.options_for_select(possible_custom_value_options(custom_value), selected)
           s = view.select_tag(tag_name, options_tags, options.merge(:id => tag_id, :multiple => custom_value.custom_field.multiple?))
           if custom_value.custom_field.multiple?
             s << view.hidden_field_tag(tag_name, '')

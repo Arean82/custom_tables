@@ -1,0 +1,35 @@
+<div class="contextual">
+  <% if User.current.allowed_to?(:manage_followups, nil, global: true) %>
+    <%= link_to l(:button_edit), edit_followup_path(@followup), class: 'icon icon-edit' %>
+    <%= link_to l(:button_delete), followup_path(@followup), method: :delete, data: {confirm: l(:text_are_you_sure)}, class: 'icon icon-del' %>
+  <% end %>
+</div>
+
+<%= title [l(:label_followups), followups_path], @followup.call_customer %>
+
+<div class="issue details">
+  <div class="attributes">
+    <div class="splitcontent">
+      <div class="splitcontentleft">
+        <table class="attributes">
+          <tr><th><%= l(:field_call_customer) %></th><td><%= @followup.call_customer %></td></tr>
+          <tr><th><%= l(:field_next_followup_date) %></th><td><%= format_date(@followup.next_followup_date) %></td></tr>
+          <tr><th><%= l(:field_followup_count) %></th><td><%= @followup.followup_count %></td></tr>
+          <tr><th><%= l(:field_created_by) %></th><td><%= @followup.creator_name %></td></tr>
+        </table>
+      </div>
+      <div class="splitcontentright">
+        <table class="attributes">
+          <tr><th><%= l(:field_send_quote) %></th><td><%= checked_image @followup.send_quote? %></td></tr>
+          <tr><th><%= l(:field_renewal_completed) %></th><td><%= checked_image @followup.renewal_completed? %></td></tr>
+          <tr><th><%= l(:field_tagging_completed) %></th><td><%= checked_image @followup.tagging_completed? %></td></tr>
+          <tr><th><%= l(:field_created_on) %></th><td><%= format_time(@followup.created_at) %></td></tr>
+        </table>
+      </div>
+    </div>
+    <% if @followup.description.present? %>
+      <hr>
+      <p><%= simple_format(@followup.description) %></p>
+    <% end %>
+  </div>
+</div>

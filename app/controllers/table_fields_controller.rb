@@ -4,6 +4,7 @@ class TableFieldsController < CustomFieldsController
   accept_api_auth :destroy
   layout 'admin'
   self.main_menu = false
+  skip_before_action :require_admin
 
   helper :custom_fields
   helper :custom_tables
@@ -68,25 +69,6 @@ class TableFieldsController < CustomFieldsController
     end
   end
 
-  def custom_tables_user_has_full_access?(user = User.current)
-    settings = Setting.plugin_custom_tables || {}
-    
-    # If custom permissions are disabled, use your existing role-based logic
-    unless settings['enable_custom_permissions']
-      allowed_roles = ['Administrator', 'Manager']
-      user_roles = user.roles.map(&:name)
-      return user.admin? || user_roles.any? { |r| allowed_roles.include?(r) }
-    end
-    
-    # Custom permission logic
-    return true if user.admin?
-    
-    allowed_group_ids = settings['allowed_groups'] || []
-    return false if allowed_group_ids.empty?
-    
-    user.groups.any? { |group| allowed_group_ids.include?(group.id.to_s) }
-  end
-
   def destroy
     table = @custom_field.custom_table
     @custom_field.destroy
@@ -105,16 +87,6 @@ class TableFieldsController < CustomFieldsController
   def build_new_custom_field
     @custom_field = CustomEntityCustomField.new
     @custom_field.safe_attributes = params[:custom_field]
-  end
-
-  private
-
-  def check_manage_permission
-    unless custom_tables_user_has_full_access?
-      Rails.logger.warn "🚫 MANAGE PERMISSION REQUIRED: #{User.current.login} attempted #{action_name}"
-      render_403
-      return false
-    end
   end
 
 end

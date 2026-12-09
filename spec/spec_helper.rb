@@ -4,7 +4,7 @@
 ENV['RAILS_ENV'] ||= 'test'
 
 #load rails/redmine
-require File.expand_path(Dir.pwd + "/config/environment", __FILE__)
+require File.expand_path('../../../config/environment', __dir__)
 
 #test gems
 require 'rspec/rails'
@@ -37,6 +37,13 @@ RSpec.configure do |config|
   config.include AssertSelectRoot, :type => :request
 
   config.before(:each) do |ex|
+    # Journal notifications are issue oriented and other plugins may extend them
+    # with expectations that do not apply to custom entities.
+    allow_any_instance_of(Journal).to receive(:send_notification)
+    if defined?(FullTextSearch::Mapper)
+      allow(FullTextSearch::Mapper).to receive(:after_commit)
+    end
+
     meta = ex.metadata
     unless meta[:null]
 
