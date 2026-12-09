@@ -49,8 +49,8 @@ Permissions are global and are assigned to roles under **Administration → Role
 | Component | Supported |
 | --- | --- |
 | Redmine | 5.1.x, 6.0.x, 7.0.x |
-| Ruby | 3.2 and later, including 4.x |
-| Rails | 6.1, 7.0, 7.1+ |
+| Ruby | 3.2 or later, matching your Redmine release (4.x supported) |
+| Rails | 6.1, 7.x, 8.1 (as required by your Redmine release) |
 | Database | PostgreSQL, MySQL/MariaDB, SQLite |
 
 ## Installation
@@ -125,7 +125,10 @@ curl -H "X-Redmine-API-Key: $REDMINE_API_KEY" \
 The plugin ships with Minitest functional/unit tests and RSpec specs.
 
 ```bash
-# from the Redmine root
+# from the Redmine root — the test group must be installed
+bundle config set --local without 'development'
+bundle install
+
 bundle exec rake db:migrate RAILS_ENV=test
 bundle exec rake redmine:plugins:migrate NAME=custom_tables RAILS_ENV=test
 bundle exec rails test plugins/custom_tables/test
