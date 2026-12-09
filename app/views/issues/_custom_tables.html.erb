@@ -1,5 +1,6 @@
+<% tables = (issue.project.respond_to?(:all_issue_custom_tables) ? issue.project.all_issue_custom_tables(issue) : []) rescue [] %>
 <% if User.current.allowed_to?(:manage_custom_tables, nil, global: true) || User.current.allowed_to?(:view_custom_tables, nil, global: true) %>
-  <% issue.project.all_issue_custom_tables(issue).each do |custom_table| %>
+  <% tables.each do |custom_table| %>
     <% query = custom_table.query(totalable_all: true) %>
     <% query.add_short_filter('issue_id', "=#{issue.id}") %>
     <% back_url = issue_path(issue) %>
@@ -19,7 +20,7 @@
         back_url: back_url,
         entities: query.results_scope} %>
   <% end %>
-<% elsif issue.project.all_issue_custom_tables(issue).any? %>
+<% elsif tables.any? %>
   <div class="warning">
     <p>
       <strong><%= l(:text_missing_permission_manage_custom_tables) %></strong>

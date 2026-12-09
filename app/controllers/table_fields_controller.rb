@@ -1,6 +1,7 @@
 #table_fields_controller.rb
 
 class TableFieldsController < CustomFieldsController
+  accept_api_auth :destroy
   layout 'admin'
   self.main_menu = false
 
