@@ -4,7 +4,7 @@ Redmine::Plugin.register :custom_tables do
   author 'Arean Narrayan'
   description 'Custom tables, custom entities and customer follow-ups for Redmine'
   version '1.0.0'
-  requires_redmine :version_or_higher => '5.0.0'
+  requires_redmine :version_or_higher => '5.1.0'
   url 'https://github.com/Arean82/custom_tables'
   author_url 'https://github.com/Arean82/'
 

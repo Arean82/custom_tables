@@ -43,6 +43,10 @@ class CustomTablesControllerTest < ActionController::TestCase
     assert_response :success
     assert_template 'edit'
     assert_select 'input#custom_table_name'
+    assert_select 'div.tabs a#tab-general'
+    assert_select 'div.tabs a#tab-custom_fields'
+    assert_select 'div#tab-content-general'
+    assert_select 'div#tab-content-custom_fields'
   end
 
   test 'should update' do

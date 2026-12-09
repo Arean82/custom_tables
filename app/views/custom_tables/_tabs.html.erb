@@ -1,22 +1,36 @@
-<div class="tabs">
-  <ul>
-    <% tabs.each do |tab| -%>
-        <% if tab[:label] == 'index' %>
-            <% tab_label = l(:label_all_tables) %>
-        <% else %>
-            <% tab_label = tab[:label] %>
-        <% end %>
-        <li><%= link_to tab_label, tab[:path] || custom_table_path(id: tab[:table_id]), id: "tab-#{tab[:name]}", class: (tab[:name] != selected_tab ? nil : 'selected') %></li>
-    <% end -%>
+<% selected = params[:tab] if local_assigns[:selected].nil? %>
+<% selected = nil unless tabs.any? {|tab| tab[:name] == selected} %>
+<% selected = tabs.first[:name] if selected.nil? && tabs.any? %>
 
-  </ul>
-  <div class="tabs-buttons" style="display:none;">
-    <button class="tab-left" type="button" onclick="moveTabLeft(this);"></button>
-    <button class="tab-right" type="button" onclick="moveTabRight(this);"></button>
+<% if tabs.any? %>
+  <div class="tabs">
+    <ul>
+      <% tabs.each do |tab| -%>
+        <li><%= link_to l(tab[:label]),
+                        custom_table_path(@custom_table, tab: tab[:name]),
+                        id: "tab-#{tab[:name]}",
+                        class: (tab[:name] == selected ? 'selected' : nil),
+                        onclick: "showTab('#{tab[:name]}', this.href); return false;" %></li>
+      <% end -%>
+    </ul>
+    <div class="tabs-buttons" style="display:none;">
+      <button class="tab-left icon-only" type="button" onclick="moveTabLeft(this);">
+        <%= sprite_icon('angle-left', l(:label_previous)) %>
+      </button>
+      <button class="tab-right icon-only" type="button" onclick="moveTabRight(this);">
+        <%= sprite_icon('angle-right', l(:label_next)) %>
+      </button>
+    </div>
   </div>
-</div>
-<% if @custom_entities %>
-    <% current_tab = tabs.select {|t| t[:name] == selected_tab}.first %>
-    <%= render(partial: current_tab[params[:action].to_sym], locals: {tab: current_tab}) %>
-<% end %>
 
+  <% tabs.each do |tab| -%>
+    <% next if tab[:partial].blank? %>
+    <%= content_tag('div',
+                    render(partial: tab[:partial], locals: {tab: tab}),
+                    id: "tab-content-#{tab[:name]}",
+                    style: (tab[:name] == selected ? nil : 'display:none'),
+                    class: 'tab-content') %>
+  <% end -%>
+<% else %>
+  <%= content_tag 'p', l(:label_no_data), class: 'nodata' %>
+<% end %>
